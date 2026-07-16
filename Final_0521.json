@@ -1,0 +1,376 @@
+{
+  "columns": {
+    "Team": {
+      "group": "meta",
+      "description": "Team identifier (1–24). This row corresponds to the team that anonymized / modeled / was attacked.",
+      "type": "integer"
+    },
+    "Retired": {
+      "group": "meta",
+      "description": "Whether this team is treated as retired/inactive in the analysis. Typically 0 = active, 1 = retired.",
+      "type": "integer",
+      "possible_values": [
+        0,
+        1
+      ]
+    },
+    "Missing": {
+      "group": "meta",
+      "description": "Whether this team is treated as missing in the analysis. Typically 0 = present, 1 = missing.",
+      "type": "integer",
+      "possible_values": [
+        0,
+        1
+      ]
+    },
+    "Utility1": {
+      "group": "utility",
+      "description": "Utility score for anonymization criterion 1.",
+      "type": "number"
+    },
+    "Utility2": {
+      "group": "utility",
+      "description": "Utility score for anonymization criterion 2.",
+      "type": "number"
+    },
+    "Utility3": {
+      "group": "utility",
+      "description": "Utility score for anonymization criterion 3.",
+      "type": "number"
+    },
+    "Utility4": {
+      "group": "utility",
+      "description": "Utility score for criterion 4 (ML performance).",
+      "type": "number"
+    },
+    "Utility_all": {
+      "group": "utility",
+      "description": "Official total utility score. It may differ by 0.01 from the sum of the four displayed sub-scores because the official total was computed before rounding.",
+      "type": "number"
+    },
+    "Utility_Anon": {
+      "group": "utility",
+      "description": "Anonymization-focused utility; typically Utility1 + Utility2 + Utility3.",
+      "type": "number"
+    },
+    "Anon_score": {
+      "group": "anonymity",
+      "description": "PWSCUP anonymity base score before penalty: (10000 - MIA_match_max)/100, where MIA_match_max is the maximum number of membership-inference matches achieved by any attacker against this team (higher is worse).",
+      "type": "number"
+    },
+    "Anon_pen": {
+      "group": "anonymity",
+      "description": "PWSCUP anonymity penalty value (Penalty_value): let L(ℓ) be the number of attackers that correctly inferred membership for record ℓ; let L = max_ℓ L(ℓ); then Penalty_value = L - 1.",
+      "type": "number"
+    },
+    "Anon_all": {
+      "group": "anonymity",
+      "description": "PWSCUP final anonymity score after penalty: Max(0, Anon_score - Anon_pen).",
+      "type": "number"
+    },
+    "Anon_sum_score": {
+      "group": "anonymity",
+      "description": "PWSCUP anonymity score based on the sum over attackers (in this dataset, scaled to 0–100): Anon_sum_score = max(0, (10000*21 - MIA_match_all) / (100*21)), where MIA_match_all is the total number of membership-inference matches achieved by all attackers against this team (higher is worse).",
+      "type": "number"
+    },
+    "Attack_t10_score": {
+      "group": "attack",
+      "description": "PWSCUP attack-power score against the top-10 teams (by anonymity + utility score): sum of membership-inference matches against those teams divided by 100 (range 0–1000). If the attacker is itself in top-10, its self-target value is replaced by the maximum match achieved by any other team against it.",
+      "type": "number"
+    },
+    "Attack_sum_score": {
+      "group": "attack",
+      "description": "PWSCUP attack-power score against all target teams (scaled to 0–1000): Attack_sum_score = (sum of membership-inference matches against all targets) / (22*100).",
+      "type": "number"
+    },
+    "CupScore": {
+      "group": "overall",
+      "description": "Overall PWSCUP score in this dataset: Utility_all + Anon_all + Attack_t10_score (utility + anonymity + attack-power).",
+      "type": "number"
+    },
+    "CupRank": {
+      "group": "overall",
+      "description": "Overall rank based on CupScore (1 = best).",
+      "type": "integer"
+    },
+    "Attack01": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team01.",
+      "type": "number"
+    },
+    "Attack02": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team02.",
+      "type": "number"
+    },
+    "Attack03": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team03.",
+      "type": "number"
+    },
+    "Attack04": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team04.",
+      "type": "number"
+    },
+    "Attack05": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team05.",
+      "type": "number"
+    },
+    "Attack06": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team06.",
+      "type": "number"
+    },
+    "Attack07": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team07.",
+      "type": "number"
+    },
+    "Attack08": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team08.",
+      "type": "number"
+    },
+    "Attack09": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team09.",
+      "type": "number"
+    },
+    "Attack10": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team10.",
+      "type": "number"
+    },
+    "Attack11": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team11.",
+      "type": "number"
+    },
+    "Attack12": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team12.",
+      "type": "number"
+    },
+    "Attack13": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team13.",
+      "type": "number"
+    },
+    "Attack14": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team14.",
+      "type": "number"
+    },
+    "Attack15": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team15.",
+      "type": "number"
+    },
+    "Attack16": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team16.",
+      "type": "number"
+    },
+    "Attack17": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team17.",
+      "type": "number"
+    },
+    "Attack18": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team18.",
+      "type": "number"
+    },
+    "Attack19": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team19.",
+      "type": "number"
+    },
+    "Attack20": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team20.",
+      "type": "number"
+    },
+    "Attack21": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team21.",
+      "type": "number"
+    },
+    "Attack22": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team22.",
+      "type": "number"
+    },
+    "Attack23": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team23.",
+      "type": "number"
+    },
+    "Attack24": {
+      "group": "attack_matrix",
+      "description": "Attack score RECEIVED by this team FROM Team24.",
+      "type": "number"
+    },
+    "A0_Base": {
+      "group": "hier_anonymization",
+      "description": "Top-level base split for anonymization design. 'B' corresponds to transform-based anonymization (B-base); 'others' aggregates all non-B bases.",
+      "type": "enum",
+      "possible_values": [
+        "B",
+        "others"
+      ],
+      "multi_label": false
+    },
+    "A1_has_synthetic": {
+      "group": "hier_anonymization",
+      "description": "Whether synthetic data generation is used (merged across B-base and others-base).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1,
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "A1_has_noise": {
+      "group": "hier_anonymization",
+      "description": "Whether noise is explicitly added (merged across B-base and others-base).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1,
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "A1_has_generalization": {
+      "group": "hier_anonymization",
+      "description": "Whether generalization / coarsening is used (merged across B-base and others-base).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1,
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "A1_strategy_binary": {
+      "group": "hier_anonymization",
+      "description": "Binary anonymization strategy category: synthetic if synthetic generation is used, others otherwise.",
+      "type": "enum",
+      "possible_values": [
+        "synthetic",
+        "others"
+      ],
+      "multi_label": false
+    },
+    "A2_noisetype": {
+      "group": "hier_anonymization",
+      "description": "Type of DP-style noise. NA if noise is not used or the subtype was not available.",
+      "type": "enum",
+      "possible_values": [
+        "Laplace",
+        "heuristic",
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "A3_noisetarget": {
+      "group": "hier_anonymization",
+      "description": "Target variable types to which noise is applied. NA if noise is not used or the target was not available.",
+      "type": "enum",
+      "possible_values": [
+        "numeric",
+        "categorical",
+        "both",
+        "none",
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "A1_has_optimization": {
+      "group": "hier_anonymization",
+      "description": "Across bases: uses explicit optimization/tuning.",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1
+      ],
+      "multi_label": false
+    },
+    "A1_additive_technique": {
+      "group": "hier_anonymization",
+      "description": "Primary additive technique applied beyond the core anonymization design. 'swap' covers row/column swapping or permutation intended to improve privacy and/or utility.",
+      "type": "enum",
+      "possible_values": [
+        "none",
+        "swap"
+      ],
+      "multi_label": false
+    },
+    "M0_use_B": {
+      "group": "hier_model",
+      "description": "Whether the training/attack pipeline uses B-base data as part of its training base (0 = no, 1 = yes).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1
+      ],
+      "multi_label": false
+    },
+    "M0_use_others": {
+      "group": "hier_model",
+      "description": "Whether the training/attack pipeline uses non-B ('others') data as part of its training base (0 = no, 1 = yes).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1
+      ],
+      "multi_label": false
+    },
+    "M1_B_processed_type": {
+      "group": "hier_model",
+      "description": "When M0_use_B=1: how B-base data is used for training. 'none' = B-base used without additional anonymization/synthesis step; 'synthetic' = synthetic data generated from B-base is used. Missing/NA if M0_use_B=0.",
+      "type": "enum",
+      "possible_values": [
+        "none",
+        "synthetic",
+        "NA"
+      ],
+      "multi_label": false
+    },
+    "C0_AttackBase": {
+      "group": "hier_attack",
+      "description": "Attack base: 'anon' (attacks anonymized data), 'model' (attacks a trained model), or 'both'.",
+      "type": "enum",
+      "possible_values": [
+        "anon",
+        "model",
+        "both"
+      ],
+      "multi_label": false
+    },
+    "C2_has_additive_distancemetric": {
+      "group": "hier_attack",
+      "description": "Whether the record-based attack component uses any additional distance metric beyond the default Manhattan distance (0 = Manhattan only, 1 = uses at least one additional metric).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1
+      ],
+      "multi_label": false
+    },
+    "C1_has_inference_based": {
+      "group": "hier_attack",
+      "description": "Whether the attack includes an inference-based component: it learns a decision rule / classifier / unsupervised structure from the dataset as a whole to infer membership (as opposed to record-wise similarity comparisons).",
+      "type": "enum",
+      "possible_values": [
+        0,
+        1
+      ],
+      "multi_label": false
+    }
+  }
+}

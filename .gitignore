@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and build output
+build/
+dist/
+*.egg
+*.egg-info/
+*.pot
+*.mo
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS and local files
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+*.env
+
+# AI and agent workspaces
+.agents/*
+!.agents/skills/
+!.agents/skills.md
+.agents/skills/*
+!.agents/skills/auto-commit-push/
+!.agents/skills/auto-commit-push/**
+.antigravity/
+.antigravitycli/
+.codex/
+.continue/
+.cursor/
+.roo/
+.windsurf/
+.claude/
+.aider*/
+
+# Local scratch/tests
+/test/
+scratch/
+
+# Generated figure outputs
+/outputs/
+figs/**/*.png
+figs/**/*.csv
+figs/**/*.zip
+fig/*.csv
+

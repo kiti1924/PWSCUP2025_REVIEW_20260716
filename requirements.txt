@@ -1,0 +1,22 @@
+# Core Data Analysis & Manipulation
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.12.0
+
+# Machine Learning & Statistical Modeling
+scikit-learn>=1.4.0
+statsmodels>=0.14.0
+patsy>=0.5.6
+
+# Visualization
+matplotlib>=3.8.0
+japanize-matplotlib>=1.1.3
+seaborn>=0.13.0
+adjustText>=1.1.1
+
+# Model Interpretation
+shap>=0.45.0
+
+# Jupyter Notebook Environment
+ipython>=8.20.0
+ipykernel>=6.29.0
